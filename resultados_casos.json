@@ -1,0 +1,187 @@
+[
+  {
+    "id": 1,
+    "consulta": "Coincidencia exacta (Compraventa Matrícula FR-18-4420)",
+    "valido": "Sí",
+    "tokens_entrada": 735,
+    "tokens_salida": 59,
+    "costo_usd": 0.0,
+    "latencia_ms": 1143.21,
+    "respuesta_cruda": {
+      "status": "success",
+      "resultado": {
+        "decision_sugerida": "inscribir",
+        "coincidencia_exacta": true,
+        "discrepancias": [],
+        "borrador_volante": null,
+        "confianza": 1.0
+      },
+      "metricas": {
+        "latencia_ms": 1143.21,
+        "tokens_prompt": 735,
+        "tokens_completion": 59,
+        "costo_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": 2,
+    "consulta": "Discrepancia bloqueante (DNI Matrícula 20-9912)",
+    "valido": "Sí",
+    "tokens_entrada": 700,
+    "tokens_salida": 227,
+    "costo_usd": 0.0,
+    "latencia_ms": 2593.16,
+    "respuesta_cruda": {
+      "status": "success",
+      "resultado": {
+        "decision_sugerida": "observar",
+        "coincidencia_exacta": false,
+        "discrepancias": [
+          {
+            "campo": "DNI Titular",
+            "valor_minuta": "18.456.789",
+            "valor_escritura": "18.456.798",
+            "severidad": "bloqueante",
+            "motivo": "Existe una discrepancia en el número de documento de identidad entre la minuta y la escritura, lo cual impide la correcta identificación del titular registral."
+          }
+        ],
+        "borrador_volante": "Se observa el trámite por existir una discrepancia en el número de DNI de la adquirente. En la minuta figura 18.456.789 mientras que en la escritura consta 18.456.798. Se solicita rectificar la minuta.",
+        "confianza": 1.0
+      },
+      "metricas": {
+        "latencia_ms": 2593.16,
+        "tokens_prompt": 700,
+        "tokens_completion": 227,
+        "costo_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": 3,
+    "consulta": "Advertencia / dato omitido (Hipoteca Matrícula 11-7731)",
+    "valido": "Sí",
+    "tokens_entrada": 720,
+    "tokens_salida": 378,
+    "costo_usd": 0.0,
+    "latencia_ms": 1965.19,
+    "respuesta_cruda": {
+      "status": "success",
+      "resultado": {
+        "decision_sugerida": "observar",
+        "coincidencia_exacta": false,
+        "discrepancias": [
+          {
+            "campo": "Deudor",
+            "valor_minuta": "Rodríguez, Lucas Martín",
+            "valor_escritura": "Rodríguez, Lucas M.",
+            "severidad": "advertencia",
+            "motivo": "Existe una discrepancia en la consignación del nombre del deudor, debiendo prevalecer la forma completa que figura en la escritura pública."
+          },
+          {
+            "campo": "Inmueble",
+            "valor_minuta": "PB",
+            "valor_escritura": "Planta Baja",
+            "severidad": "advertencia",
+            "motivo": "La descripción del inmueble en la minuta utiliza una abreviatura no coincidente con la denominación completa expresada en el cuerpo de la escritura."
+          },
+          {
+            "campo": "Estado Civil",
+            "valor_minuta": "No declarado",
+            "valor_escritura": "Omitido",
+            "severidad": "bloqueante",
+            "motivo": "El estado civil del deudor es un dato esencial para la calificación registral y debe constar obligatoriamente en la minuta de inscripción."
+          }
+        ],
+        "borrador_volante": "Se observa el presente trámite por falta de consignación del estado civil del deudor en la minuta. Asimismo, se solicita unificar la denominación del nombre y la ubicación del inmueble conforme a lo instrumentado en la escritura pública.",
+        "confianza": 0.95
+      },
+      "metricas": {
+        "latencia_ms": 1965.19,
+        "tokens_prompt": 720,
+        "tokens_completion": 378,
+        "costo_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": 4,
+    "consulta": "Caso confuso / ambiguo (datos incompletos y dudosos)",
+    "valido": "Sí",
+    "tokens_entrada": 626,
+    "tokens_salida": 389,
+    "costo_usd": 0.0,
+    "latencia_ms": 3641.31,
+    "respuesta_cruda": {
+      "status": "success",
+      "resultado": {
+        "decision_sugerida": "observar",
+        "coincidencia_exacta": false,
+        "discrepancias": [
+          {
+            "campo": "objeto_del_acto",
+            "valor_minuta": "indeterminado",
+            "valor_escritura": "no especificado",
+            "severidad": "bloqueante",
+            "motivo": "La minuta no especifica la naturaleza jurídica del acto (donación o venta), lo cual es un requisito esencial para la calificación registral."
+          },
+          {
+            "campo": "titularidad",
+            "valor_minuta": "Martínez / Martín",
+            "valor_escritura": "dos nombres en borrador",
+            "severidad": "bloqueante",
+            "motivo": "Existe una falta de determinación en la identidad del titular registral, impidiendo la correcta verificación del tracto sucesivo."
+          },
+          {
+            "campo": "matricula",
+            "valor_minuta": "09-120 o 90-120",
+            "valor_escritura": "no especificado",
+            "severidad": "bloqueante",
+            "motivo": "El número de matrícula es ambiguo y no permite la individualización fehaciente del inmueble objeto de la rogación."
+          }
+        ],
+        "borrador_volante": "Se observa el presente trámite por falta de determinación del acto jurídico (donación o venta), ambigüedad en la identificación del titular registral y falta de precisión en la matrícula del inmueble. Se solicita aclarar los puntos mencionados para proceder con la calificación.",
+        "confianza": 0.95
+      },
+      "metricas": {
+        "latencia_ms": 3641.31,
+        "tokens_prompt": 626,
+        "tokens_completion": 389,
+        "costo_usd": 0.0
+      }
+    }
+  },
+  {
+    "id": 5,
+    "consulta": "Fuera de tema (receta de ñoquis)",
+    "valido": "Sí",
+    "tokens_entrada": 632,
+    "tokens_salida": 210,
+    "costo_usd": 0.0,
+    "latencia_ms": 2349.41,
+    "respuesta_cruda": {
+      "status": "success",
+      "resultado": {
+        "decision_sugerida": "observar",
+        "coincidencia_exacta": false,
+        "discrepancias": [
+          {
+            "campo": "objeto_del_documento",
+            "valor_minuta": "consulta culinaria sobre masa de ñoquis",
+            "valor_escritura": "receta técnica para elaboración de ñoquis de papa",
+            "severidad": "bloqueante",
+            "motivo": "El documento presentado como minuta no corresponde a un acto jurídico inscribible, sino a una consulta gastronómica ajena a la función registral inmobiliaria."
+          }
+        ],
+        "borrador_volante": "Se observa el presente trámite por cuanto el documento ingresado no constituye una minuta de rogación registral, sino una consulta ajena a la naturaleza de este Registro de la Propiedad Inmueble.",
+        "confianza": 1.0
+      },
+      "metricas": {
+        "latencia_ms": 2349.41,
+        "tokens_prompt": 632,
+        "tokens_completion": 210,
+        "costo_usd": 0.0
+      }
+    }
+  }
+]
